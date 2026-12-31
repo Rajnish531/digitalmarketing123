@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #681f43;
+  --color-burgundy-dark: #43162f;
+  --color-burgundy-soft: #f5ebf0;
+  --color-ivory: #f3ebdd;
+  --color-ivory-light: #faf6f0;
+  --color-copper: #c79a62;
+  --color-copper-dark: #9f7541;
+  --color-graphite: #242326;
+  --color-graphite-muted: #5a575e;
+  --color-line: #e4dac9;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #faf6f0;
+  --bg-ivory: #f3ebdd;
+  --bg-surface: #ffffff;
+  --ink-primary: #242326;
+  --ink-secondary: #5a575e;
+  --accent-burgundy: #681f43;
+  --accent-plum: #43162f;
+  --accent-copper: #c79a62;
+  --border-subtle: #e4dac9;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes gi-slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gi-reverse-spin {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes gi-hero-drift {
+  0%,
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.055) translate3d(-0.6%, -0.5%, 0);
+  }
+}
+
+@keyframes gi-float-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes gi-flow-dash {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes gi-draw-arc {
+  from {
+    stroke-dashoffset: 520;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes gi-card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-gi-slow-spin {
+  animation: gi-slow-spin 36s linear infinite;
+}
+
+.animate-gi-reverse-spin {
+  animation: gi-reverse-spin 28s linear infinite;
+}
+
+.animate-gi-scan-spin {
+  animation: gi-slow-spin 2.4s linear infinite;
+}
+
+.animate-gi-hero-drift {
+  animation: gi-hero-drift 18s ease-in-out infinite;
+}
+
+.animate-gi-float {
+  animation: gi-float-gentle 6s ease-in-out infinite;
+}
+
+.animate-gi-flow-dash {
+  stroke-dasharray: 8 10;
+  animation: gi-flow-dash 5.5s linear infinite;
+}
+
+.animate-gi-draw-arc {
+  stroke-dasharray: 520;
+  stroke-dashoffset: 0;
+  animation: gi-draw-arc 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-gi-enter {
+  animation: gi-card-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gi-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gi-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gi-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #242326 !important;
+  }
+}
